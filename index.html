@@ -120,6 +120,9 @@
     box-shadow:0 10px 22px rgba(225,27,34,.28), inset 0 1px 0 rgba(255,255,255,.25)}
   .btn.wa{border-color:#3A3A42;color:var(--silver)}
   .btn.wa svg{stroke:#C9CDD3}
+  .btn.cash{background:linear-gradient(180deg,#F7A928,#C97808);border-color:#FFC35D;color:#17110A}
+  .btn.cash svg{stroke:#17110A}
+
 .btn.social svg{width:22px;height:22px;fill:currentColor;stroke:none}
 
   /* ---------- footer ---------- */
@@ -201,6 +204,10 @@
       <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.4L3 21l2.2-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
       واتساب
     </a>
+    <button class="btn cash" type="button" onclick="copyVodafoneCash()">
+      <svg viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2M10 2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M11 7h6M11 11h6M11 15h3"/></svg>
+      فودافون كاش — نسخ رقم المحفظة
+    </button>
     <a class="btn" href="https://maps.app.goo.gl/kZxH1kJvNe3NaXqW7" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       الموقع على الخريطة
@@ -228,6 +235,26 @@
     واتساب
   </a>
 </nav>
+
+<script>
+  function copyVodafoneCash() {
+    const wallet = "01144881388";
+    const fallback = () => {
+      const field = document.createElement("textarea");
+      field.value = wallet;
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand("copy"); alert("رقم فودافون كاش: " + wallet); }
+      catch (e) { alert("رقم فودافون كاش: " + wallet); }
+      field.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(wallet)
+        .then(() => alert("تم نسخ رقم فودافون كاش: " + wallet))
+        .catch(fallback);
+    } else { fallback(); }
+  }
+</script>
 
 </body>
 </html>
