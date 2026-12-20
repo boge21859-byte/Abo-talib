@@ -148,39 +148,6 @@
     .brand{max-width:470px}
     .sticky{max-width:560px;margin:0 auto;border-radius:16px 16px 0 0;border:1px solid var(--line);border-bottom:0}
   }
-
-  /* ---------- animated motorcycle showcase ---------- */
-  .bike-showcase{
-    width:100%;max-width:510px;margin:18px auto 10px;padding:15px 13px 13px;
-    position:relative;overflow:hidden;border:1px solid rgba(225,27,34,.42);
-    border-radius:19px;background:linear-gradient(145deg,#19191d,#09090b 72%);
-    box-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06);
-    perspective:900px
-  }
-  .bike-showcase:before{
-    content:"";position:absolute;inset:-55% -25%;
-    background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.08) 49%,transparent 56%);
-    transform:translateX(-55%);animation:bikeShine 5s ease-in-out infinite;pointer-events:none
-  }
-  .bike-showcase-title{position:relative;margin:0 0 12px;color:#f4f4f4;font-size:15px;font-weight:900;letter-spacing:.3px}
-  .bike-showcase-title span{color:#f0444b}
-  .bike-stage{position:relative;height:126px;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
-  .bike-art{width:min(100%,340px);height:126px;filter:drop-shadow(0 9px 8px rgba(225,27,34,.24));animation:bikeFloat 3.4s ease-in-out infinite}
-  .bike-wheel{fill:#09090b;stroke:#d7d7da;stroke-width:5}
-  .bike-rim{fill:none;stroke:#e11b22;stroke-width:2}
-  .bike-frame{fill:none;stroke:#e6e6e8;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-  .bike-red{fill:none;stroke:#e11b22;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
-  .bike-detail{fill:none;stroke:#8d929a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-  .bike-brands{position:relative;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:7px}
-  .bike-brand{padding:7px 13px;border:1px solid rgba(255,255,255,.14);border-radius:999px;
-    color:#eee;background:linear-gradient(145deg,#29292e,#111114);font-size:12px;font-weight:900;
-    box-shadow:0 4px 10px rgba(0,0,0,.3);transform:translateZ(18px)}
-  .bike-brand:first-child{border-color:rgba(225,27,34,.55);color:#ff6268}
-  .bike-caption{position:relative;margin:10px 0 0;color:#9c9ca3;font-size:11px}
-  @keyframes bikeFloat{0%,100%{transform:translateY(1px) rotateY(-7deg) rotateX(2deg)}50%{transform:translateY(-5px) rotateY(7deg) rotateX(-1deg)}}
-  @keyframes bikeShine{0%,35%{transform:translateX(-65%)}70%,100%{transform:translateX(65%)}}
-  @media(prefers-reduced-motion:reduce){.bike-art,.bike-showcase:before{animation:none}}
-
 </style>
 </head>
 <body>
@@ -193,35 +160,6 @@
       <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       المرج — القاهرة
     </span>
-    <section class="bike-showcase" aria-label="أنواع الموتوسيكلات">
-      <h2 class="bike-showcase-title">عالم الموتوسيكلات <span>— قوة وأداء</span></h2>
-      <div class="bike-stage">
-        <svg class="bike-art" viewBox="0 0 360 145" role="img" aria-label="رسم موتوسيكل رياضي ثلاثي الأبعاد">
-          <defs>
-            <linearGradient id="tankRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff555b"/><stop offset=".48" stop-color="#c9000b"/><stop offset="1" stop-color="#510006"/></linearGradient>
-            <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#858990"/><stop offset="1" stop-color="#292b30"/></linearGradient>
-          </defs>
-          <ellipse cx="180" cy="128" rx="145" ry="8" fill="#000" opacity=".55"/>
-          <circle class="bike-wheel" cx="75" cy="103" r="34"/><circle class="bike-rim" cx="75" cy="103" r="25"/>
-          <circle class="bike-wheel" cx="282" cy="103" r="34"/><circle class="bike-rim" cx="282" cy="103" r="25"/>
-          <path class="bike-detail" d="M75 103L111 58 151 103 75 103M151 103L208 103 244 57 282 103M111 58L208 103"/>
-          <path class="bike-frame" d="M111 58L151 103 208 103 244 57M151 103L176 60 208 103"/>
-          <path class="bike-red" d="M112 57Q139 34 180 44L211 57 190 78 151 77 130 67Z"/>
-          <path d="M158 48Q177 31 205 42L229 55 207 67 180 62Z" fill="url(#tankRed)" stroke="#f1f1f1" stroke-width="2"/>
-          <path d="M120 53L97 43 82 49 109 62M224 53L250 42 270 47 244 62" fill="none" stroke="url(#metal)" stroke-width="6" stroke-linecap="round"/>
-          <path d="M180 42L170 25 193 23 208 43" fill="#111" stroke="#d9d9dc" stroke-width="3"/>
-          <path d="M167 24L194 24" stroke="#e11b22" stroke-width="5" stroke-linecap="round"/>
-          <path d="M244 57L258 30 279 27" stroke="url(#metal)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M270 27L298 27" stroke="#ddd" stroke-width="4" stroke-linecap="round"/>
-          <path d="M139 80L162 82 177 103 146 103Z" fill="#202126" stroke="#9da1a8" stroke-width="2"/>
-          <path d="M184 82L215 82 228 96 204 101Z" fill="#b20a12" stroke="#eee" stroke-width="2"/>
-          <path d="M115 48L130 39 150 40" stroke="#f6f6f6" stroke-width="3" fill="none"/>
-          <path d="M61 103h28M268 103h28" stroke="#fff" stroke-width="2" opacity=".55"/>
-        </svg>
-      </div>
-      <div class="bike-brands"><span class="bike-brand">BENELLI</span><span class="bike-brand">HAOJUE</span><span class="bike-brand">موتوسيكلات رياضية</span></div>
-      <p class="bike-caption">صيانة واهتمام بكل التفاصيل — أداء يرجع أقوى</p>
-    </section>
   </div>
 </header>
 <div class="checker" aria-hidden="true"></div>
@@ -266,8 +204,8 @@
       <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.4L3 21l2.2-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
       واتساب
     </a>
-    <button class="btn cash" type="button" onclick="navigator.clipboard.writeText('01144881388').then(() => alert('تم نسخ رقم المحفظة'))">
-      <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+    <button class="btn cash" type="button" onclick="copyVodafoneCash()">
+      <svg viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2M10 2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M11 7h6M11 11h6M11 15h3"/></svg>
       فودافون كاش — نسخ رقم المحفظة
     </button>
     <a class="btn" href="https://maps.app.goo.gl/kZxH1kJvNe3NaXqW7" target="_blank" rel="noopener">
@@ -298,7 +236,25 @@
   </a>
 </nav>
 
-
+<script>
+  function copyVodafoneCash() {
+    const wallet = "01144881388";
+    const fallback = () => {
+      const field = document.createElement("textarea");
+      field.value = wallet;
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand("copy"); alert("رقم فودافون كاش: " + wallet); }
+      catch (e) { alert("رقم فودافون كاش: " + wallet); }
+      field.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(wallet)
+        .then(() => alert("تم نسخ رقم فودافون كاش: " + wallet))
+        .catch(fallback);
+    } else { fallback(); }
+  }
+</script>
 
 </body>
 </html>
